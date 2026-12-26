@@ -37,7 +37,7 @@ export function Shell({ area, title, subtitle, children, noPadding }: { area: "p
           <MenuAvisos />
           <MenuConta admin={admin} />
         </header>
-        <main className={cn("min-h-0 flex-1 overflow-auto", noPadding ? "pb-[68px] md:pb-0" : "px-4 pb-24 pt-1 md:px-5 md:pb-6")}>{children}</main>
+        <main id="conteudo" tabIndex={-1} className={cn("min-h-0 flex-1 overflow-auto", noPadding ? "pb-[68px] md:pb-0" : "px-4 pb-24 pt-1 md:px-5 md:pb-6")}>{children}</main>
       </div>
 
       <nav aria-label="Menu" className="fixed inset-x-0 bottom-0 z-30 flex h-[68px] border-t border-border bg-sidebar/95 backdrop-blur md:hidden">

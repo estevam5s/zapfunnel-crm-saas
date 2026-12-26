@@ -62,7 +62,7 @@ export function Casca({ children }: { children: React.ReactNode }) {
           <Link href={entrar.href} className="s-btn"><span>{entrar.nome}</span></Link>
         </div>
       )}
-      <main>{children}</main>
+      <main id="conteudo" tabIndex={-1}>{children}</main>
       <footer className="s-pe">
         <div className="s-caixa">
           <div className="colunas">

@@ -18,7 +18,7 @@ export const acaoCls = "flex w-full items-center justify-center gap-2 rounded-xl
 export function MolduraEntrada({ titulo, nota, children }: { titulo: string; nota: string; children: React.ReactNode }) {
   return (
     <div className="grid min-h-dvh bg-background lg:grid-cols-[1fr_1.05fr]">
-      <main className="flex flex-col p-5 sm:p-8">
+      <main id="conteudo" tabIndex={-1} className="flex flex-col p-5 sm:p-8">
         <div className="flex items-center justify-between"><Link href="/"><Logo /></Link><span className="flex items-center gap-2"><Link href="/" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Voltar ao site</Link><BotaoTema /></span></div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10"><h1 className="text-3xl font-semibold tracking-tight">{titulo}</h1><p className="mt-2 text-sm text-muted-foreground">{nota}</p>{children}</div>
       </main>

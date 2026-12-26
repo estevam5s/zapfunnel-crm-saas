@@ -47,7 +47,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head><script dangerouslySetInnerHTML={{ __html: ANTES_DE_PINTAR }} /></head>
-      <body className="font-sans antialiased bg-background text-foreground">
+      <body className="font-sans antialiased bg-background text-foreground"><a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <AuthProvider><Moldura>{children}</Moldura><ChatwootLoader /></AuthProvider>
         <Avisador />
         {process.env.NODE_ENV === 'production' && <Analytics />}
