@@ -1,5 +1,6 @@
 "use client"
 
+import { pedirAceite } from "@/lib/aceite"
 import { COMPARACAO, TEXTO_DOS_PLANOS } from "@/lib/planos"
 import Link from "next/link"
 import { Fragment, useEffect, useState } from "react"
@@ -45,9 +46,10 @@ export default function GerenciarPlanoPage() {
 
   async function subscribe(slug: string) {
     if (slug === "inicial" || slug === currentSlug) return
+    if (!(await pedirAceite(cycle === "year" ? "anual" : "mensal"))) return
     setBusy(slug)
     try {
-      const r = await authFetch("/api/checkout", { method: "POST", body: JSON.stringify({ slug, cycle, coupon: cupom.trim() || undefined }) })
+      const r = await authFetch("/api/checkout", { method: "POST", body: JSON.stringify({ slug, cycle, aceite: true, coupon: cupom.trim() || undefined }) })
       const d = await r.json()
       if (d.url) window.location.href = d.url; else { setNotice(d.error || "Erro ao iniciar checkout."); setBusy(null) }
     } catch { setNotice("Falha de conexão."); setBusy(null) }

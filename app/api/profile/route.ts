@@ -29,6 +29,6 @@ export async function PATCH(req: Request) {
   }
   // upsert (garante linha do usuário)
   const { data, error } = await db.from("profiles").upsert({ id: user.id, email: user.email, ...patch }, { onConflict: "id" }).select("id,email,full_name,phone,company,avatar_url,settings").single()
-  if (error) return NextResponse.json({ error: error.message }, { status: 400 })
+  if (error) { console.error("perfil", error.message); return NextResponse.json({ error: "Não foi possível salvar." }, { status: 400 }) }
   return NextResponse.json({ profile: { ...data, settings: semSegredos(data.settings || {}) } })
 }

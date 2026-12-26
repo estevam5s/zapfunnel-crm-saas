@@ -1,5 +1,6 @@
 "use client"
 
+import { MeusDados } from "@/components/meus-dados"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Download, Loader2, Play } from "lucide-react"
@@ -47,12 +48,7 @@ function Conversas() {
 }
 
 function Dados() {
-  const [indo, setIndo] = useState(false)
-  async function pegar() {
-    setIndo(true)
-    try { const r = await authFetch("/api/conta/dados"); if (!r.ok) throw new Error((await r.json()).error); baixar(`meus-dados-zapfunnel-${new Date().toLocaleDateString("en-CA")}.json`, await r.blob()); toast.success("Arquivo baixado.") } catch (e: any) { toast.error(e.message || "Não foi possível baixar.") } finally { setIndo(false) }
-  }
-  return <Secao titulo="Seus dados" nota="Contatos, leads, conversas e mensagens em um arquivo. Fotos e áudios não entram."><button onClick={pegar} disabled={indo} className={`${botaoLeve} self-start`}>{indo ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Baixar tudo</button></Secao>
+  return <div className="lg:col-span-2"><MeusDados token={async () => (await supabase.auth.getSession()).data.session?.access_token} /></div>
 }
 
 function Avisos() {

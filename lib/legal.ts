@@ -2,8 +2,8 @@ export type Secao = { h: string; p?: string[]; l?: string[] };
 export type DocLegal = { slug: string; titulo: string; resumo: string; secoes: Secao[] };
 
 /** Mudou o texto? Atualize as duas datas. */
-export const LEGAL_DATA = '25 de dezembro de 2026';
-export const LEGAL_ISO = '2026-12-25';
+export const LEGAL_DATA = '26 de dezembro de 2026';
+export const LEGAL_ISO = '2026-12-26';
 /** Endereço medido pelo Portal de Sistemas para o quadro do SLA. */
 export const LEGAL_URL = 'https://zapfunnel.sysresearch.com.br';
 
@@ -56,6 +56,20 @@ export const LEGAL: DocLegal[] = [
         p: [
           "Se estes termos mudarem, a data no topo da página muda junto.",
           "Vale a lei brasileira. O foro é o da comarca de Florianópolis, Santa Catarina, sem tirar do consumidor o direito de usar o foro da própria cidade."
+        ]
+      },
+      {
+        h: "7. Renovação, preço e aceite",
+        p: [
+          "A assinatura renova sozinha no fim de cada mês ou ano, pelo valor mostrado antes do pagamento, até você cancelar. O preço da tela é o total: não há taxa extra.",
+          "Antes de pagar você marca que leu e aceita estes termos. Guardamos a data, o plano e a versão aceita. O pedido de reembolso dos 7 dias pode ser feito em Configurações, Seus dados."
+        ]
+      },
+      {
+        h: "8. Menores de idade",
+        p: [
+          "As contas são para maiores de 18 anos. Quem tem de 16 a 17 anos só usa com autorização dos pais ou do responsável, e não criamos conta para menores de 16.",
+          "O sistema não foi feito para crianças e não pede dados delas. Se souber de uma conta de criança, avise pelo [formulário de contato](https://www.estevamsouza.com.br/contact) e nós apagamos."
         ]
       }
     ]
@@ -136,6 +150,26 @@ export const LEGAL: DocLegal[] = [
         p: [
           "Você pode pedir confirmação, acesso, correção, cópia ou eliminação dos seus dados, e se opor ao tratamento, pelo [formulário de contato](https://www.estevamsouza.com.br/contact). A resposta sai em até 15 dias. Se não ficar satisfeito, procure a [ANPD](https://www.gov.br/anpd).",
           "Baixar tudo está em Configurações. Se você conversou com uma empresa que usa o ZapFunnel, fale primeiro com ela."
+        ]
+      },
+      {
+        h: "9. Baixar os seus dados e pedir a exclusão",
+        p: [
+          "Quem tem conta baixa uma cópia dos dados e pede a exclusão em Configurações, Seus dados. O pedido fica registrado e a resposta sai em até 15 dias.",
+          "Quem não tem conta pede pelo [formulário de contato](https://www.estevamsouza.com.br/contact)."
+        ]
+      },
+      {
+        h: "10. Treinamento de inteligência artificial",
+        p: [
+          "Não usamos o seu conteúdo para treinar modelos. A sugestão de resposta recebe só as últimas mensagens da conversa, quando a IA está ligada.",
+          "O provedor do modelo segue as regras dele, que não controlamos: não coloque senha, documento nem dado de saúde no pedido."
+        ]
+      },
+      {
+        h: "11. E-mails",
+        p: [
+          "Mandamos só e-mails sobre a conta e o pagamento. Não mandamos propaganda. Se isso mudar, vamos pedir uma autorização separada, que você poderá retirar em qualquer mensagem."
         ]
       }
     ]
